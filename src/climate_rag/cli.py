@@ -161,5 +161,16 @@ def eval_answers(
     console.print(f"[dim]Detailed results saved to {path}[/dim]")
 
 
+@app.command()
+def serve(
+    host: str = typer.Option("127.0.0.1", help="Use 0.0.0.0 to expose the API on the network."),
+    port: int = typer.Option(8000),
+) -> None:
+    """Start the REST API (interactive docs at /docs)."""
+    import uvicorn
+
+    uvicorn.run("climate_rag.api:app", host=host, port=port)
+
+
 if __name__ == "__main__":
     app()
