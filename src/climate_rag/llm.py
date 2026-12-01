@@ -80,7 +80,7 @@ class MistralClient:
         api_key: str,
         model: str = "mistral-small-latest",
         temperature: float = 0.0,
-        max_retries: int = 4,
+        max_retries: int = 6,
         backoff_seconds: float = 1.0,
         http_client: httpx.Client | None = None,
     ):
@@ -107,7 +107,7 @@ class MistralClient:
         for attempt in range(self.max_retries + 1):
             response = self._http.post(self.API_URL, json=payload, headers=self._headers)
             if response.status_code in self.RETRYABLE_STATUS and attempt < self.max_retries:
-                delay = self.backoff_seconds * 2**attempt
+                delay = _retry_delay(response, default=self.backoff_seconds * 2**attempt)
                 logger.warning(
                     "Mistral API returned %s, retrying in %.1fs", response.status_code, delay
                 )
@@ -118,6 +118,14 @@ class MistralClient:
             data: dict[str, Any] = response.json()
             return data
         raise LLMError("Unreachable")  # the loop always returns or raises
+
+
+def _retry_delay(response: httpx.Response, default: float) -> float:
+    """Honour the server's Retry-After header (in seconds) when present."""
+    try:
+        return float(response.headers["Retry-After"])
+    except (KeyError, ValueError):
+        return default
 
 
 def parse_response(data: dict[str, Any]) -> LLMResponse:
