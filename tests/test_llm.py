@@ -87,3 +87,15 @@ def test_invalid_tool_arguments_become_empty_dict() -> None:
     data = {"choices": [{"message": {"content": None, "tool_calls": [call]}}]}
 
     assert parse_response(data).tool_calls[0].arguments == {}
+
+
+def test_retry_honours_the_retry_after_header(monkeypatch: pytest.MonkeyPatch) -> None:
+    delays: list[float] = []
+    monkeypatch.setattr("climate_rag.llm.time.sleep", delays.append)
+    responses = iter(
+        [httpx.Response(429, headers={"Retry-After": "7"}), httpx.Response(200, json=COMPLETION)]
+    )
+
+    client_with(httpx.MockTransport(lambda request: next(responses))).chat([])
+
+    assert delays == [7.0]
