@@ -42,8 +42,9 @@ def main(verbose: bool = typer.Option(False, "--verbose", "-v", help="Show debug
         handlers=[RichHandler(console=console, show_path=False)],
     )
     # Third-party libraries are noisy at INFO level.
-    for noisy in ("httpx", "huggingface_hub", "sentence_transformers", "pypdf"):
+    for noisy in ("httpx", "httpx2", "sentence_transformers", "pypdf"):
         logging.getLogger(noisy).setLevel(logging.WARNING)
+    logging.getLogger("huggingface_hub").setLevel(logging.ERROR)  # anonymous download notice
 
 
 @app.command()
