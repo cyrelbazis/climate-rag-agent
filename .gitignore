@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Virtual environments
+.venv/
+
+# Tooling caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Secrets
+.env
+
+# Data: documents are downloaded by `climate-rag download`, the index is rebuilt by `climate-rag ingest`
+data/raw/
+data/index/
+eval/results/
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/

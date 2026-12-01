@@ -1,0 +1,35 @@
+# Corpus manifest: the documents the assistant can answer from.
+# PDFs are not committed to the repository; `climate-rag download` fetches them into data/raw/.
+
+[[sources]]
+id = "ipcc-ar6-syr-spm"
+title = "IPCC AR6 Synthesis Report - Summary for Policymakers"
+publisher = "IPCC"
+year = 2023
+language = "en"
+url = "https://www.ipcc.ch/report/ar6/syr/downloads/report/IPCC_AR6_SYR_SPM.pdf"
+
+[[sources]]
+id = "ipcc-sr15-spm-fr"
+title = "GIEC - Rapport spécial Réchauffement planétaire de 1,5 °C - Résumé à l'intention des décideurs"
+publisher = "IPCC"
+year = 2018
+language = "fr"
+url = "https://www.ipcc.ch/site/assets/uploads/sites/2/2019/09/IPCC-Special-Report-1.5-SPM_fr.pdf"
+
+[[sources]]
+id = "ipcc-ar6-wg1-summary-for-all-fr"
+title = "GIEC AR6 Groupe de travail I - Résumé pour tous"
+publisher = "IPCC"
+year = 2021
+language = "fr"
+url = "https://www.ipcc.ch/report/ar6/wg1/downloads/outreach/IPCC_AR6_WGI_SummaryForAll_French.pdf"
+
+[[sources]]
+id = "chiffres-cles-climat-2024"
+title = "Chiffres clés du climat - France, Europe et Monde - Édition 2024"
+publisher = "SDES (Ministère de la Transition écologique) & I4CE"
+year = 2024
+language = "fr"
+# Official page: https://www.statistiques.developpement-durable.gouv.fr/chiffres-cles-du-climat-france-europe-et-monde-edition-2024
+url = "https://connaissancedesenergies.org/sites/connaissancedesenergies.org/files/pdf-actualites/Chiffres%20cl%C3%A9s%20climat%202024.pdf"
