@@ -1,30 +1,12 @@
-# Python
-__pycache__/
-*.py[cod]
-*.egg-info/
-build/
-dist/
-
-# Virtual environments
-.venv/
-
-# Tooling caches
-.pytest_cache/
-.mypy_cache/
-.ruff_cache/
-.coverage
-coverage.xml
-htmlcov/
-
-# Secrets
+# La clé Mistral : ne jamais publier
 .env
 
-# Data: documents are downloaded by `climate-rag download`, the index is rebuilt by `climate-rag ingest`
+# Les PDF et l'index sont recréés par `uv run ingest.py`
 data/raw/
 data/index/
-eval/results/
 
-# OS / editors
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
 .DS_Store
-.idea/
-.vscode/

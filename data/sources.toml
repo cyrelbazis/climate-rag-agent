@@ -1,5 +1,5 @@
-# Corpus manifest: the documents the assistant can answer from.
-# PDFs are not committed to the repository; `climate-rag download` fetches them into data/raw/.
+# La liste des documents dans lesquels le RAG peut chercher.
+# Les PDF ne sont pas dans le repo : `uv run ingest.py` les télécharge dans data/raw/.
 
 [[sources]]
 id = "ipcc-ar6-syr-spm"

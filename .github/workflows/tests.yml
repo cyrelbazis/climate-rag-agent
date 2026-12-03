@@ -1,0 +1,13 @@
+# À chaque push et à chaque Pull Request, GitHub lance les tests sur un de ses ordinateurs.
+name: Tests
+
+on: [push, pull_request]
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4        # récupère le code du repo
+      - uses: astral-sh/setup-uv@v6      # installe uv
+      - run: uv sync                     # installe les bibliothèques
+      - run: uv run pytest               # lance les tests
