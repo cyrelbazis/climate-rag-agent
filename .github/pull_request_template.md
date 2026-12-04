@@ -1,19 +1,13 @@
-## What
+## Quoi
 
-<!-- What does this PR change? -->
+<!-- Ce que change cette Pull Request. -->
 
-## Why
+## Pourquoi
 
-<!-- Which problem does it solve, which decision does it implement? -->
+<!-- Le problème qu'elle règle. -->
 
-## How to test
+## Comment tester
 
 ```bash
-make check
+uv run pytest
 ```
-
-## Checklist
-
-- [ ] Tests added or updated
-- [ ] `make check` passes locally
-- [ ] Docs / ADR updated if a design decision changed
